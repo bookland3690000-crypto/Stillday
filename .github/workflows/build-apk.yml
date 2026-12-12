@@ -1,4 +1,4 @@
-name: Build StillDay APK
+name: Build StillDay APK # local-only build
 
 on:
   push:
