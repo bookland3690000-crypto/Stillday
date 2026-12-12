@@ -13,7 +13,7 @@ import com.example.ui.TodoHomeScreen
 import com.example.ui.TodoViewModel
 import com.example.ui.theme.StillDayTheme
 
-class MainActivity : ComponentActivity() {
+// Starts directly in local-only mode; no sign-in or cloud initialization.\nclass MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
