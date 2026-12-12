@@ -70,19 +70,15 @@ import com.example.R
 import com.example.data.DateUtils
 import com.example.data.DayPeriod
 import com.example.data.TodoTask
-import com.example.ui.components.AccountSyncSheet
 import com.example.ui.components.CalmProgressRing
 import com.example.ui.components.PeriodFilterRow
-import com.example.ui.components.SyncStatusBadge
 import com.example.ui.components.TaskCard
 import com.example.ui.components.TaskEditorSheet
 import com.example.ui.components.WeekDayStrip
-import com.google.firebase.auth.FirebaseUser
 
 @Composable
 fun TodoHomeScreen(
     viewModel: TodoViewModel,
-    currentUser: FirebaseUser,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -90,7 +86,6 @@ fun TodoHomeScreen(
 
     var showEditorForNew by remember { mutableStateOf(false) }
     var editingTask by remember { mutableStateOf<TodoTask?>(null) }
-    var showAccountSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.feedbackMessage) {
         val message = state.feedbackMessage
@@ -98,12 +93,6 @@ fun TodoHomeScreen(
             snackbarHostState.showSnackbar(message)
             viewModel.clearFeedbackMessage()
         }
-    }
-
-    val userInitial = remember(currentUser) {
-        currentUser.displayName?.firstOrNull()?.toString()
-            ?: currentUser.email?.firstOrNull()?.toString()
-            ?: "S"
     }
 
     Scaffold(
@@ -150,11 +139,7 @@ fun TodoHomeScreen(
                             .fillMaxHeight()
                             .verticalScroll(rememberScrollState())
                     ) {
-                        HeaderBar(
-                            state = state,
-                            userInitial = userInitial,
-                            onAccountClick = { showAccountSheet = true }
-                        )
+                        HeaderBar(state = state)
                         Spacer(modifier = Modifier.height(16.dp))
                         DayOverviewCard(state = state)
                         Spacer(modifier = Modifier.height(14.dp))
@@ -216,11 +201,7 @@ fun TodoHomeScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item(key = "header") {
-                        HeaderBar(
-                            state = state,
-                            userInitial = userInitial,
-                            onAccountClick = { showAccountSheet = true }
-                        )
+                        HeaderBar(state = state)
                     }
 
                     item(key = "week_strip") {
@@ -355,21 +336,10 @@ fun TodoHomeScreen(
         )
     }
 
-    if (showAccountSheet) {
-        AccountSyncSheet(
-            user = currentUser,
-            syncStatus = state.syncStatus,
-            onDismiss = { showAccountSheet = false }
-        )
-    }
 }
 
 @Composable
-private fun HeaderBar(
-    state: TodoScreenUiState,
-    userInitial: String,
-    onAccountClick: () -> Unit
-) {
+private fun HeaderBar(state: TodoScreenUiState) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -389,11 +359,7 @@ private fun HeaderBar(
             )
         }
         Spacer(modifier = Modifier.width(12.dp))
-        SyncStatusBadge(
-            syncStatus = state.syncStatus,
-            userInitial = userInitial,
-            onClick = onAccountClick
-        )
+        Text(text = "On this device", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
     }
 }
 
