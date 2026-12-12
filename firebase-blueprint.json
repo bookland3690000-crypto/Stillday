@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "TodoTask": {
+      "title": "TodoTask",
+      "description": "A daily task item owned by an authenticated user, synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this task."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title (1 to 140 characters)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional quiet reflection or detail note (0 to 300 characters)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date key in yyyy-MM-dd format (10 characters)."
+        },
+        "period": {
+          "type": "string",
+          "description": "Time of day grouping for the task.",
+          "enum": ["ANYTIME", "MORNING", "AFTERNOON", "EVENING"]
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the daily task has been checked off."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Ordering value within the day's list (non-negative integer)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the task was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the task was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "note",
+        "dateKey",
+        "period",
+        "completed",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TodoTask" },
+      "description": "User-isolated daily todo tasks subcollection synced in real time across devices."
+    }
+  }
+}

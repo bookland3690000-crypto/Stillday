@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">StillDay</string>
+    <string name="tagline_calm">Quiet focus for every day</string>
+    <string name="sign_in_title">A calmer way to move through your day</string>
+    <string name="sign_in_subtitle">Keep your daily intentions light, check them off with ease, and access them seamlessly across all your devices.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="add_task_cd">Add a daily task</string>
+    <string name="account_menu_cd">Account and cloud sync</string>
+    <string name="prev_week_cd">Previous week</string>
+    <string name="next_week_cd">Next week</string>
+    <string name="jump_to_today">Today</string>
+    <string name="empty_day_title">A clear canvas for today</string>
+    <string name="empty_day_subtitle">Add just the tasks that matter most, and let the rest wait.</string>
+    <string name="all_done_title">Everything is complete</string>
+    <string name="all_done_subtitle">Take a quiet breath — your day is settled.</string>
+    <string name="sync_status_synced">Synced across devices</string>
+    <string name="sync_status_syncing">Syncing changes…</string>
+    <string name="sync_status_offline">Offline · Saved locally</string>
+    <string name="calm_illustration_cd">Minimalist eucalyptus and river stone morning illustration</string>
+</resources>

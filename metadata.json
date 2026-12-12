@@ -1,0 +1,6 @@
+{
+  "name": "StillDay",
+  "description": "A peaceful, minimalist daily todo list checker with seamless multi-device cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
