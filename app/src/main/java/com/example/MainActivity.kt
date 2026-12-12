@@ -4,24 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.auth.authStateFlow
 import com.example.data.TaskRepository
-import com.example.ui.AuthScreen
 import com.example.ui.TodoHomeScreen
 import com.example.ui.TodoViewModel
 import com.example.ui.theme.StillDayTheme
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,41 +19,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             StillDayTheme {
-                AppNavigation()
-            }
-        }
-    }
-}
-
-@Composable
-fun AppNavigation(auth: FirebaseAuth = Firebase.auth) {
-    val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
-    val user = currentUser
-
-    if (user == null) {
-        AuthScreen(onAuthSuccess = {})
-    } else {
-        key(user.uid) {
-            val todoViewModel: TodoViewModel = viewModel(
-                key = user.uid,
-                factory = viewModelFactory {
-                    initializer {
-                        val app = checkNotNull(this[APPLICATION_KEY]) {
-                            "APPLICATION_KEY missing from CreationExtras"
+                val todoViewModel: TodoViewModel = viewModel(
+                    factory = viewModelFactory {
+                        initializer {
+                            val app = checkNotNull(this[APPLICATION_KEY]) {
+                                "APPLICATION_KEY missing from CreationExtras"
+                            }
+                            TodoViewModel(
+                                repository = TaskRepository(app),
+                                currentUserId = TaskRepository.LOCAL_USER_ID
+                            )
                         }
-                        val databaseId = app.getString(R.string.firestore_database_id)
-                        val db = FirebaseFirestore.getInstance(databaseId)
-                        TodoViewModel(
-                            repository = TaskRepository(db = db, auth = auth),
-                            currentUserId = user.uid
-                        )
                     }
-                }
-            )
-            TodoHomeScreen(
-                viewModel = todoViewModel,
-                currentUser = user
-            )
+                )
+                TodoHomeScreen(viewModel = todoViewModel)
+            }
         }
     }
 }
